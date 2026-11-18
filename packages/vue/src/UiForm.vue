@@ -17,7 +17,7 @@ defineEmits(['submit'])
 </script>
 
 <template>
-  <form class="ui-form" novalidate @submit.prevent="$emit('submit')">
+  <form class="ui-form" novalidate @submit.prevent="$emit('submit', $event)">
     <UiNotice v-if="error" tone="bad" :text="error" />
     <UiNotice v-else-if="notice" tone="ok" :text="notice" />
     <div v-if="grid" class="ui-form__grid"><slot /></div>
