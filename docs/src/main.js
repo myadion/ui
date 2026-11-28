@@ -33,6 +33,7 @@ const router = createRouter({
     { path: '/composants/:id', component: () => import('./ComponentView.vue') },
     { path: '/exemple-orbit-organisation', component: () => import('./orbit/OrbitOrganizationView.vue'), meta: { bare: true } },
     { path: '/exemple-orbit-utilisateur', component: () => import('./orbit/OrbitUserView.vue'), meta: { bare: true } },
+    { path: '/exemple-pay', component: () => import('./examples/public-layout.pay.vue'), meta: { bare: true } },
     { path: '/exemple-orbit-poste', component: () => import('./orbit/OrbitDeskView.vue'), meta: { bare: true } },
     { path: '/exemple-orbit-outil/:id', component: () => import('./orbit/OrbitOrderToolView.vue'), meta: { bare: true } },
     { path: '/exemple-orbit-outil', component: () => import('./orbit/OrbitOrdersToolView.vue'), meta: { bare: true } },

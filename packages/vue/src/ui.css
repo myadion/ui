@@ -1600,10 +1600,7 @@
   flex-direction: column;
   min-height: 100vh;
   color: var(--adion-text-1);
-  background:
-    radial-gradient(60% 50% at 85% 0%, var(--adion-accent-soft), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, color-mix(in srgb, var(--adion-secondary) 10%, transparent), transparent 70%),
-    var(--adion-bg-0);
+  background: var(--adion-bg-0);
 }
 .ui-public__bar,
 .ui-public__main,
@@ -1638,23 +1635,44 @@
 .ui-cardfield {
   display: flex;
   align-items: center;
-  min-height: var(--adion-control-h);
+  min-height: var(--adion-pay-control-h, 44px);
   padding: 0 var(--adion-space-3);
-  border: 1px solid var(--adion-border-strong);
-  border-radius: var(--adion-radius-control);
+  border: 1px solid var(--adion-border);
+  border-radius: var(--adion-pay-radius, 6px);
   background: var(--adion-field-bg);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: none;
+  transition: border-color 0.15s ease;
 }
 .ui-cardfield > * { flex: 1; min-width: 0; }
-.ui-cardfield:hover { border-color: var(--adion-text-3); }
-.ui-cardfield.is-focused { border-color: var(--adion-accent-text); box-shadow: 0 0 0 1px var(--adion-accent-text); }
+.ui-cardfield:hover { border-color: var(--adion-border-strong); }
+.ui-cardfield.is-focused { border-color: var(--adion-text-1); box-shadow: inset 0 0 0 1px var(--adion-text-1); }
 .ui-cardfield.is-invalid { border-color: var(--adion-bad); }
+.ui-cardfield.is-invalid.is-focused { box-shadow: inset 0 0 0 1px var(--adion-bad); }
 .ui-public__form { display: grid; gap: var(--adion-space-4); }
 .ui-public__form .ui-section,
 .ui-public__form .ui-section.is-first { gap: var(--adion-space-2); padding-top: var(--adion-space-2); }
 .ui-public__form .ui-section__body { gap: var(--adion-space-3); }
 .ui-public__form .ui-section__head { min-height: 24px; }
 .ui-public__form .ui-notice { padding-top: 6px; padding-bottom: 6px; }
+.ui-public__form .ui-field { gap: 6px; }
+.ui-public__form .ui-field__label { height: auto; font-size: var(--adion-text-sm); line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--adion-text-1); }
+.ui-public__form .ui-control .v-field { min-height: var(--adion-pay-control-h, 44px); border-radius: var(--adion-pay-radius, 6px); }
+.ui-public__form .ui-control .v-field__input { min-height: var(--adion-pay-control-h, 44px); font-size: 15px; }
+.ui-public__form .ui-control .v-field__outline { color: var(--adion-border); }
+.ui-public__form .ui-control .v-field:hover .v-field__outline { color: var(--adion-border-strong); }
+.ui-public__form .ui-control .v-field--focused .v-field__outline { --v-field-border-width: 2px; color: var(--adion-text-1); }
+.ui-public__form .ui-control .v-field--error .v-field__outline { color: var(--adion-bad); }
+.ui-public__form .ui-control .v-field__outline__start { flex: 0 0 var(--adion-pay-radius, 6px); border-radius: var(--adion-pay-radius, 6px) 0 0 var(--adion-pay-radius, 6px); }
+.ui-public__form .ui-control .v-field__outline__end { border-radius: 0 var(--adion-pay-radius, 6px) var(--adion-pay-radius, 6px) 0; }
+.ui-public__form .ui-field__tip { display: none; }
+.ui-public__form .ui-field__hint { color: var(--adion-text-2); }
+.ui-public__form .v-btn.ui-btn { --v-btn-height: 48px; height: 48px !important; border-radius: var(--adion-pay-radius, 6px) !important; font-size: 15px; font-weight: 600; }
+.ui-public__form .ui-section { padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
+.ui-public__form .ui-section__title { font-size: var(--adion-text-md); font-weight: 600; }
+/* Les trois champs de carte : le numero en pleine largeur, la date et le code cote a cote. */
+.ui-public__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--adion-space-3); }
+.ui-public__card > .ui-field:first-child { grid-column: 1 / -1; }
+@media (max-width: 420px) { .ui-public__card { grid-template-columns: minmax(0, 1fr); } }
 /* Dans l'iframe d'un marchand : fond transparent, pas de hauteur forcee, un peu d'air entre le code et Payer. */
 .ui-public.is-embed { min-height: 0; background: transparent; }
 .ui-public.is-embed .ui-public__main { max-width: 560px; padding: var(--adion-space-2) var(--adion-space-1) var(--adion-space-4); }
@@ -3900,3 +3918,43 @@ button.ui-feed__line:hover { background: var(--adion-row-hover); }
 .ui-veil__text { margin: 0; font-size: var(--adion-text-md); line-height: 1.55; color: var(--adion-text-2); }
 .ui-veil__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--adion-space-2); }
 .ui-veil__foot { font-size: var(--adion-text-sm); line-height: 1.5; color: var(--adion-text-3); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* UiJsonView : du JSON a lire, colore, copiable par cle et par valeur (2026-11-18). */
+.ui-json { margin: 0; padding: var(--adion-space-3); border: 1px solid var(--adion-border); border-radius: var(--adion-radius-control); background: var(--adion-surface-2, var(--adion-surface)); font-family: var(--adion-font-mono); font-size: var(--adion-text-sm); line-height: 1.55; color: var(--adion-text-1); overflow: auto; }
+.ui-json.is-resizable { height: var(--ui-json-height, 320px); min-height: 96px; resize: vertical; }
+.ui-json:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+.ui-json__line { white-space: pre; min-height: 1.55em; }
+.ui-json__key { color: var(--adion-accent-text); }
+.ui-json__word.is-string { color: var(--adion-ok); }
+.ui-json__word.is-number { color: var(--adion-info); }
+.ui-json__word.is-boolean { color: var(--adion-warn); }
+.ui-json__word.is-null { color: var(--adion-text-2); }
+.ui-json .is-action { cursor: copy; border-radius: 2px; }
+.ui-json .is-action:hover { text-decoration: underline; }
+.ui-json .is-action:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+.ui-json .is-done { background: var(--adion-ok-soft, color-mix(in srgb, var(--adion-ok) 18%, transparent)); }
+.ui-json__link { color: inherit; text-decoration: underline; }
+.ui-json__copy { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 2px; padding: 0; border: 0; border-radius: var(--adion-radius-control); background: none; color: var(--adion-text-2); cursor: pointer; vertical-align: middle; }
+.ui-json__copy:hover { color: var(--adion-text-1); }
+.ui-json__copy:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+
+/* UiEndpoint : une route d'API, son verbe teinte et son chemin (2026-11-18). */
+.ui-endpoint { display: inline-flex; align-items: baseline; gap: var(--adion-space-2); min-width: 0; max-width: 100%; font-family: var(--adion-font-mono); font-size: var(--adion-text-sm); color: var(--adion-text-1); }
+.ui-endpoint.is-row { display: flex; width: 100%; min-height: 28px; align-items: center; padding: 2px var(--adion-space-2); border: 0; border-radius: var(--adion-radius-control); background: none; text-align: left; cursor: pointer; }
+.ui-endpoint.is-row:hover { background: var(--adion-hover, color-mix(in srgb, var(--adion-text-1) 6%, transparent)); }
+.ui-endpoint.is-row.is-active { background: var(--adion-accent-soft, color-mix(in srgb, var(--adion-accent) 14%, transparent)); }
+.ui-endpoint.is-row:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+.ui-endpoint__verb { flex: none; min-width: 52px; font-size: var(--adion-text-xs); font-weight: 700; text-transform: uppercase; }
+.ui-endpoint__verb.is-tone-ok { color: var(--adion-ok); }
+.ui-endpoint__verb.is-tone-warn { color: var(--adion-warn); }
+.ui-endpoint__verb.is-tone-bad { color: var(--adion-bad); }
+.ui-endpoint__verb.is-tone-info { color: var(--adion-info); }
+.ui-endpoint__verb.is-tone-muted { color: var(--adion-text-2); }
+.ui-endpoint__tag { flex: none; padding: 0 var(--adion-space-1); border: 1px solid var(--adion-border-strong); border-radius: var(--adion-radius-control); font-size: var(--adion-text-xs); color: var(--adion-text-2); }
+.ui-endpoint__path { min-width: 0; overflow-wrap: anywhere; }
+.ui-endpoint__var { color: var(--adion-accent-text); font-weight: 600; }
+/* Le contenu d'un champ de carte quand ce n'est pas le prestataire qui l'affiche (la doc, un essai). */
+.ui-cardfield__demo { width: 100%; border: 0; background: none; font: inherit; font-size: 15px; color: var(--adion-text-1); outline: none; }
+.ui-cardfield__demo::placeholder { color: var(--adion-text-3); }
+.ui-public__form .ui-kv dt { font-size: var(--adion-text-sm); letter-spacing: 0; text-transform: none; color: var(--adion-text-2); }
+.ui-public__form .ui-kv dd { font-size: 15px; font-weight: 600; }

@@ -16,6 +16,12 @@ export const guides = [
 
 export const groups = [
   {
+    title: 'Pages publiques',
+    pages: [
+      { id: 'public-layout', title: 'Page de paiement', components: ['UiPublicLayout', 'UiCardField', 'UiCard3D'], lead: 'La page vue par un acheteur sans compte : le logo Adion Pay, la carte à gauche, le formulaire à droite. Des champs plats de 44 px, un trait fin qui fonce au focus, pour ne pas jurer dans la page d’un marchand.', examples: [{ file: 'public-layout.pay', title: 'La page d’un lien de paiement' }] },
+    ],
+  },
+  {
     title: 'Mode outil',
     pages: [
       { id: 'workbench', title: 'Poste de travail', components: ['UiWorkbench', 'UiQueue'], lead: 'L’écran d’un opérateur : la file à gauche, le dossier au centre, ses propriétés à droite. J et K passent d’un dossier à l’autre. À poser dans <UiAppShell tool>.', examples: [{ file: 'queue.base', title: 'La file de travail' }] },
