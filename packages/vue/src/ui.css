@@ -1693,7 +1693,7 @@
 .ui-actionmenu__sep { height: 1px; margin: var(--adion-space-1) 0; background: var(--adion-border); }
 
 /* Le formulaire integre laisse voir la page du marchand : tout ce qui l'entoure est transparent. */
-html:has(.ui-public.is-embed), html:has(.ui-public.is-embed) body, .v-application:has(.ui-public.is-embed) { background: transparent !important; }
+html:has(.ui-public.is-embed), html:has(.ui-public.is-embed) body, html:has(.ui-public.is-embed) #app, .v-application:has(.ui-public.is-embed), .v-application:has(.ui-public.is-embed) .v-application__wrap { min-height: 0 !important; background: transparent !important; }
 
 /* ---------------------------------------------------------------- */
 /* Correspondance des colonnes, canal + etat, depot de fichier        */
@@ -3958,3 +3958,83 @@ button.ui-feed__line:hover { background: var(--adion-row-hover); }
 .ui-cardfield__demo::placeholder { color: var(--adion-text-3); }
 .ui-public__form .ui-kv dt { font-size: var(--adion-text-sm); letter-spacing: 0; text-transform: none; color: var(--adion-text-2); }
 .ui-public__form .ui-kv dd { font-size: 15px; font-weight: 600; }
+
+/* UiProse : un document rendu par l'API, au pas d'un document (2026-11-29). */
+.ui-prose { min-width: 0; }
+.ui-prose.is-busy { opacity: 0.7; transition: opacity 120ms; }
+.ui-prose__empty { margin: 0; font-size: var(--adion-text-md); color: var(--adion-text-3); }
+.ui-prose__body { max-width: 90ch; font-size: 14px; line-height: 1.65; color: var(--adion-text-1); overflow-wrap: anywhere; }
+.ui-prose__body h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; }
+.ui-prose__body h2 { margin: 26px 0 10px; padding-top: 6px; border-top: 1px solid var(--adion-border); font-size: 18px; font-weight: 700; }
+.ui-prose__body h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 700; }
+.ui-prose__body h4 { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
+.ui-prose__body :is(p, ul, ol, table, pre, blockquote) { margin: 0 0 12px; }
+.ui-prose__body :is(ul, ol) { padding-left: 22px; }
+.ui-prose__body a { color: var(--adion-accent-text); }
+.ui-prose__body .header-anchor { display: none; }
+.ui-prose__body code { padding: 1px 5px; border-radius: var(--adion-radius-sm, 3px); background: var(--adion-row-hover); font-family: var(--adion-font-mono); font-size: 12.5px; }
+.ui-prose__body pre { padding: 12px 14px; border-radius: var(--adion-radius-control); background: var(--adion-field-bg); border: 1px solid var(--adion-border); overflow-x: auto; font-size: 12px; line-height: 1.55; }
+.ui-prose__body pre code { padding: 0; background: none; color: inherit; }
+.ui-prose__body table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 13px; }
+.ui-prose__body :is(th, td) { padding: 6px 10px; border: 1px solid var(--adion-border); text-align: left; vertical-align: top; }
+.ui-prose__body th { background: var(--adion-row-hover); font-weight: 700; }
+.ui-prose__body blockquote { padding: 4px 12px; border-left: 3px solid var(--adion-border-strong); color: var(--adion-text-2); }
+.ui-prose__body img { max-width: 100%; height: auto; border: 1px solid var(--adion-border); border-radius: var(--adion-radius-control); }
+.ui-prose__body hr { margin: 18px 0; border: 0; border-top: 1px solid var(--adion-border); }
+.ui-prose__body .custom-block { margin: 14px 0; padding: 8px 12px; border: 1px solid var(--adion-border); border-left-width: 3px; border-radius: var(--adion-radius-control); }
+.ui-prose__body .custom-block p { margin: 4px 0; }
+.ui-prose__body .custom-block-title { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.ui-prose__body .custom-block:is(.tip, .info) { border-left-color: var(--adion-info); background: color-mix(in srgb, var(--adion-info) 7%, transparent); }
+.ui-prose__body .custom-block.warning { border-left-color: var(--adion-warn); background: color-mix(in srgb, var(--adion-warn) 9%, transparent); }
+.ui-prose__body .custom-block.danger { border-left-color: var(--adion-bad); background: color-mix(in srgb, var(--adion-bad) 8%, transparent); }
+.ui-prose__body .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 14px 0; }
+.ui-prose__body .card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--adion-border); border-radius: var(--adion-radius-card); text-decoration: none; color: inherit; }
+.ui-prose__body .card span { font-size: 12.5px; color: var(--adion-text-2); }
+/* Le dialecte d'un rapport : chapeau, compteurs, encarts, constats. */
+.ui-prose.is-report .chapeau { font-size: 15px; color: var(--adion-text-2); }
+.ui-prose.is-report .compteurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+.ui-prose.is-report .compteur { padding: 10px 12px; border: 1px solid var(--adion-border); border-radius: var(--adion-radius-card); }
+.ui-prose.is-report .compteur strong { display: block; font-size: 20px; color: var(--adion-accent-text); }
+.ui-prose.is-report :is(.encart, .constat) { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--adion-border); border-left-width: 3px; border-radius: var(--adion-radius-control); }
+.ui-prose.is-report .encart { border-left-color: var(--adion-info); }
+.ui-prose.is-report .constat.bloquant { border-left-color: var(--adion-bad); }
+.ui-prose.is-report .constat.grave { border-left-color: var(--adion-warn); }
+.ui-prose.is-report .constat.bon { border-left-color: var(--adion-ok); }
+
+/* UiDiff : des differences ligne a ligne (2026-11-29). */
+.ui-diff { border: 1px solid var(--adion-border); border-radius: var(--adion-radius-control); background: var(--adion-field-bg); font-family: var(--adion-font-mono); font-size: 12px; line-height: 1.55; overflow: auto; }
+.ui-diff__line { display: grid; grid-template-columns: 3.5ch 3.5ch 1.5ch 1fr; gap: 0 6px; padding: 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-diff__no { color: var(--adion-text-3); text-align: right; user-select: none; }
+.ui-diff__sign { color: var(--adion-text-2); user-select: none; }
+.ui-diff__line.is-added { background: color-mix(in srgb, var(--adion-ok) 14%, transparent); }
+.ui-diff__line.is-removed { background: color-mix(in srgb, var(--adion-bad) 12%, transparent); }
+.ui-diff__line.is-skip { color: var(--adion-text-3); background: var(--adion-row-hover); }
+.ui-diff__note { margin: 0; padding: 12px; font-family: var(--adion-font-body, inherit); font-size: var(--adion-text-md); color: var(--adion-text-2); }
+
+/* UiSourceEditor : un editeur de source, avec sa barre et son depot de fichiers (2026-11-29). */
+.ui-source { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--adion-border-strong); border-radius: var(--adion-radius-control); background: var(--adion-field-bg); }
+.ui-source.is-over { outline: 2px dashed var(--adion-accent); outline-offset: -2px; }
+.ui-source:focus-within { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+.ui-source__bar { display: flex; align-items: center; gap: var(--adion-space-2); min-height: 32px; padding: 4px var(--adion-space-3); border-bottom: 1px solid var(--adion-border); }
+.ui-source__bar .ui-field { margin: 0; }
+.ui-source__spacer { flex: 1; }
+.ui-source__pick { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 var(--adion-space-2); border: 0; border-radius: var(--adion-radius-control); background: none; color: var(--adion-accent-text); font: inherit; font-size: var(--adion-text-sm); cursor: pointer; }
+.ui-source__pick:hover { background: var(--adion-row-hover); }
+.ui-source__pick:disabled { opacity: 0.6; cursor: default; }
+.ui-source__pick:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: 1px; }
+.ui-source__native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ui-source__text { display: block; width: 100%; min-height: 240px; padding: var(--adion-space-3); border: 0; background: none; color: var(--adion-text-1); font-family: var(--adion-font-mono); font-size: 13px; line-height: 1.6; resize: vertical; outline: none; tab-size: 2; }
+.ui-source.is-readonly .ui-source__text { color: var(--adion-text-2); }
+/* LE FORMULAIRE INTEGRE EST TRANSPARENT (Kevin, 2026-11-29) : dans la page d'un marchand, rien ne porte de fond,
+   de cadre ni d'ombre, sauf les champs et le bouton ; la page du marchand se voit a travers, et ses reglages
+   d'apparence (jetons poses sur la racine par l'iframe) donnent la police, les couleurs et l'arrondi. */
+.ui-public.is-embed, .ui-public.is-embed .ui-public__main, .ui-public.is-embed .ui-public__content, .ui-public.is-embed .ui-public__form { font-family: var(--adion-font-ui); color: var(--adion-text-1); }
+.ui-public.is-embed .ui-section, .ui-public.is-embed .ui-section.is-first { padding: 0; border: 0; background: none; box-shadow: none; }
+.ui-public.is-embed .ui-notice { border-color: var(--adion-border); background: none; }
+.ui-public.is-embed .ui-kv dt, .ui-public.is-embed .ui-field__label, .ui-public.is-embed .ui-section__title, .ui-public.is-embed .ui-public__foot { color: var(--adion-text-1); }
+.ui-public.is-embed .ui-field__hint, .ui-public.is-embed .ui-public__foot { opacity: 0.72; }
+.ui-public.is-embed .ui-control .v-field, .ui-public.is-embed .ui-cardfield { background: var(--adion-field-bg); }
+.ui-public.is-embed .ui-control .v-field--focused .v-field__outline, .ui-public.is-embed .ui-cardfield.is-focused { color: var(--adion-primary); border-color: var(--adion-primary); }
+.ui-public.is-embed .ui-cardfield.is-focused { box-shadow: inset 0 0 0 1px var(--adion-primary); }
+.ui-public.is-embed .v-btn.ui-btn--primary { background: var(--adion-primary) !important; color: var(--adion-on-primary) !important; }
+.ui-public.is-embed .ui-loading, .ui-public.is-embed .ui-empty { background: none; }
