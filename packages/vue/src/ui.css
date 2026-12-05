@@ -1635,16 +1635,16 @@
 .ui-public__panel .ui-public__foot { max-width: none; margin: auto 0 0; padding: 0; color: inherit; opacity: 0.62; }
 .ui-public__side { position: relative; flex: 1 1 50%; display: flex; justify-content: flex-start; min-width: 0; background: var(--adion-bg-0); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.06); }
 .ui-public__side-in { width: 100%; max-width: 500px; padding: var(--adion-space-10) var(--adion-space-8); }
-.ui-public__toggle { position: absolute; top: var(--adion-space-3); right: var(--adion-space-3); }
+.ui-public__toggle { position: absolute; bottom: var(--adion-space-3); right: var(--adion-space-3); }
 @media (max-width: 760px) {
   .ui-public.is-branded { flex-direction: column; }
   .ui-public__panel, .ui-public__side { flex: none; justify-content: center; }
-  .ui-public__side { flex: 1 0 auto; box-shadow: none; }
+  .ui-public__side { flex: 1 0 auto; flex-direction: column; box-shadow: none; }
   .ui-public__panel-in { gap: var(--adion-space-4); max-width: none; padding: var(--adion-space-5) var(--adion-space-4); }
   .ui-public__side-in { max-width: none; padding: var(--adion-space-5) var(--adion-space-4) var(--adion-space-8); }
   .ui-public__merchant { max-width: 160px; max-height: 44px; }
   .ui-public__amount { font-size: 32px; }
-  .ui-public__toggle { top: var(--adion-space-1); right: var(--adion-space-1); }
+  .ui-public__toggle { position: static; align-self: flex-end; margin: 0 var(--adion-space-3) var(--adion-space-3) 0; }
 }
 .ui-public__eyebrow { font-size: var(--adion-text-xs); letter-spacing: 1.6px; text-transform: uppercase; color: var(--adion-accent-text); }
 .ui-public__title { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
