@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { PAY_MARKS, payMark, payMarkScale } from './payMarks.js'
+import { PAY_MARKS, payLogo, payMark, payMarkScale } from './payMarks.js'
+import { PAY_LOGOS } from './payLogos.js'
 
 test('chaque moyen de paiement de Nexus a sa marque', () => {
   const methods = ['card', 'apple_pay', 'google_pay', 'sepa_debit', 'bancontact', 'ideal', 'eps', 'p24', 'klarna', 'paypal', 'revolut_pay', 'amazon_pay', 'twint', 'mb_way', 'multibanco']
@@ -22,6 +23,30 @@ test('chaque marque a un nom lisible, et de quoi se dessiner', () => {
 
 test('aucune marque ne nomme le prestataire', () => {
   assert.ok(!JSON.stringify(PAY_MARKS).toLowerCase().includes('stripe'))
+  assert.ok(!Object.keys(PAY_LOGOS).some((code) => code.includes('stripe')))
+})
+
+test('un logo officiel se dessine en nœuds SVG sûrs, pour une marque connue', () => {
+  const safe = ([tag, attrs, children]) => {
+    assert.match(tag, /^[a-zA-Z]+$/)
+    for (const [key, value] of Object.entries(attrs || {})) {
+      assert.ok(!/^on/i.test(key), key)
+      assert.ok(!/javascript:|<script/i.test(String(value)), key)
+    }
+    for (const child of children || []) safe(child)
+  }
+  for (const [code, nodes] of Object.entries(PAY_LOGOS)) {
+    assert.ok(PAY_MARKS[code], code)
+    assert.ok(nodes.length, code)
+    nodes.forEach(safe)
+  }
+})
+
+test('sans logo, la marque reste dessinée en texte', () => {
+  assert.ok(payLogo('visa'))
+  assert.ok(payLogo('american_express'))
+  assert.equal(payLogo('cartes_bancaires'), null)
+  assert.equal(payLogo('inconnu'), null)
 })
 
 test('un nom long s’écrit plus petit', () => {

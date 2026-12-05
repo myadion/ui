@@ -2,13 +2,16 @@
  * LES MARQUES DES MOYENS DE PAIEMENT (Kevin, 2026-12-05).
  *
  * Une vignette par moyen de paiement, comme sur une page d'encaissement : le
- * nom de la marque a sa couleur, sur une pastille claire, la meme en clair et
- * en sombre. Ce sont des marques simplifiees, dessinees en texte : aucun
- * fichier de logo n'est embarque. Un code inconnu rend la carte generique.
+ * logo officiel de la marque quand le kit l'a (payLogos.js), sur une pastille
+ * claire, la meme en clair et en sombre. Les marques sans logo (CB, EPS,
+ * MB WAY, Multibanco) gardent leur nom a leur couleur, dessine en texte. Un
+ * code inconnu rend la carte generique.
  *
  * Les codes sont ceux de Nexus (`method`) et les reseaux de carte du
  * prestataire (`visa`, `mastercard`, `amex`, `cartes_bancaires`).
  */
+import { PAY_LOGOS } from './payLogos.js'
+
 export const PAY_MARKS = {
   card: { name: 'Carte bancaire', icon: 'mdi-credit-card-outline', fg: '#3a4354' },
   visa: { name: 'Visa', text: 'VISA', fg: '#1a1f71', italic: true },
@@ -38,6 +41,12 @@ const ALIASES = { cb: 'cartes_bancaires', american_express: 'amex' }
 export function payMark(method) {
   const code = String(method || '').toLowerCase()
   return PAY_MARKS[ALIASES[code] || code] || PAY_MARKS.card
+}
+
+/** Le logo officiel d'un code, en noeuds SVG ; rien si le kit ne l'a pas. */
+export function payLogo(method) {
+  const code = String(method || '').toLowerCase()
+  return PAY_LOGOS[ALIASES[code] || code] || null
 }
 
 /** La taille du texte d'une marque : plus le nom est long, plus il est petit. */
