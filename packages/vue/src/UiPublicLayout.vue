@@ -19,7 +19,8 @@ import { otherTheme, readTheme, rememberTheme } from './theme.js'
  *             un recapitulatif) a gauche, le creneau par defaut (le formulaire)
  *             a droite ; sur telephone l'un sous l'autre, `aside` d'abord ;
  *   sans aside   une colonne centree (un merci, un lien expire) ;
- *   brandLogo le logo de l'entreprise qui encaisse (2026-12-05), au-dessus du titre ;
+ *   brandLogo le logo de l'entreprise qui encaisse (2026-12-05) : il PREND LA PLACE du logo Adion Pay
+ *             dans la barre - une seule marque en tete, jamais deux logos empiles ; `brandAlt` dit son nom ;
  *   foot      une ligne discrete en bas ;
  *   embed     le meme formulaire dans l'iframe d'un marchand : seulement le corps.
  */
@@ -30,8 +31,9 @@ const props = defineProps({
   logoLight: { type: String, default: '/brand/adion-pay-noir.png' },
   logoDark: { type: String, default: '/brand/adion-pay-blanc.png' },
   logoAlt: { type: String, default: 'Adion Pay' },
-  /** Le logo de l'entreprise, en tete, au-dessus du titre ; vide, rien. */
+  /** Le logo de l'entreprise qui encaisse : il remplace le logo Adion Pay dans la barre ; vide, le logo Adion Pay. */
   brandLogo: { type: String, default: '' },
+  brandAlt: { type: String, default: '' },
   /** Dans l'iframe d'un marchand : ni barre, ni titre, ni carte, un fond transparent et le theme que le marchand a choisi. */
   embed: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
@@ -63,7 +65,8 @@ onMounted(() => {
 <template>
   <div class="ui-public" :class="{ 'is-embed': embed }">
     <header v-if="!embed" class="ui-public__bar">
-      <img class="ui-public__logo" :src="isLight ? logoLight : logoDark" :alt="logoAlt">
+      <img v-if="brandLogo" class="ui-public__logo is-brand" :src="brandLogo" :alt="brandAlt">
+      <img v-else class="ui-public__logo" :src="isLight ? logoLight : logoDark" :alt="logoAlt">
       <UiButton kind="quiet" icon-only :icon="isLight ? 'mdi-weather-night' : 'mdi-white-balance-sunny'" :title="isLight ? 'Passer en mode sombre' : 'Passer en mode clair'" @click="toggle" />
     </header>
     <main class="ui-public__main">
@@ -71,7 +74,6 @@ onMounted(() => {
       <UiError v-else-if="error" :message="error" @retry="$emit('retry')" />
       <template v-else>
         <div v-if="!embed && !$slots.aside" class="ui-public__head">
-          <img v-if="brandLogo" class="ui-public__brand" :src="brandLogo" alt="">
           <span v-if="eyebrow" class="ui-public__eyebrow">{{ eyebrow }}</span>
           <h1 v-if="title" class="ui-public__title">{{ title }}</h1>
           <p v-if="lead" class="ui-public__lead">{{ lead }}</p>
@@ -79,7 +81,6 @@ onMounted(() => {
         <div class="ui-public__body" :class="{ 'has-aside': $slots.aside && !embed }">
           <div v-if="$slots.aside && !embed" class="ui-public__aside">
             <div class="ui-public__head">
-              <img v-if="brandLogo" class="ui-public__brand" :src="brandLogo" alt="">
               <span v-if="eyebrow" class="ui-public__eyebrow">{{ eyebrow }}</span>
               <h1 v-if="title" class="ui-public__title">{{ title }}</h1>
               <p v-if="lead" class="ui-public__lead">{{ lead }}</p>
