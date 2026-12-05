@@ -1629,9 +1629,9 @@
 .ui-public__panel-in { display: flex; flex-direction: column; gap: var(--adion-space-8); width: 100%; max-width: 500px; padding: var(--adion-space-10) var(--adion-space-8); }
 .ui-public__merchant { display: block; align-self: flex-start; width: auto; height: auto; max-width: 200px; max-height: 56px; object-fit: contain; object-position: left center; }
 .ui-public__summary { display: grid; gap: var(--adion-space-2); }
-.ui-public__summary-label { margin: 0; font-size: var(--adion-text-lg); font-weight: 500; line-height: 1.3; opacity: 0.78; overflow-wrap: anywhere; }
-.ui-public__amount { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.ui-public__summary-text { margin: 0; max-width: 44ch; font-size: var(--adion-text-base); line-height: 1.5; opacity: 0.78; }
+.ui-public__summary-label { margin: 0; color: inherit; font-size: var(--adion-text-lg); font-weight: 500; line-height: 1.3; opacity: 0.78; overflow-wrap: anywhere; }
+.ui-public__amount { color: inherit; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ui-public__summary-text { margin: 0; color: inherit; max-width: 44ch; font-size: var(--adion-text-base); line-height: 1.5; opacity: 0.78; }
 .ui-public__panel .ui-public__foot { max-width: none; margin: auto 0 0; padding: 0; color: inherit; opacity: 0.62; }
 .ui-public__side { position: relative; flex: 1 1 50%; display: flex; justify-content: flex-start; min-width: 0; background: var(--adion-bg-0); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.06); }
 .ui-public__side-in { width: 100%; max-width: 500px; padding: var(--adion-space-10) var(--adion-space-8); }
