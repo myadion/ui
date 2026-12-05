@@ -4075,3 +4075,25 @@ button.ui-feed__line:hover { background: var(--adion-row-hover); }
 .ui-public.is-embed .ui-cardfield.is-focused { box-shadow: inset 0 0 0 1px var(--adion-primary); }
 .ui-public.is-embed .v-btn.ui-btn--primary { background: var(--adion-primary) !important; color: var(--adion-on-primary) !important; }
 .ui-public.is-embed .ui-loading, .ui-public.is-embed .ui-empty { background: none; }
+
+/* UiPayMark - la vignette d'un moyen de paiement (Kevin, 2026-12-05) : une pastille claire, la meme en clair et en sombre. */
+.ui-paymark { display: inline-flex; align-items: center; justify-content: center; gap: 1px; flex: none; width: 44px; height: 30px; padding: 0 3px; overflow: hidden; border-radius: 6px; background: var(--ui-paymark-bg, #ffffff); color: var(--ui-paymark-fg, #3a4354); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.14); font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; user-select: none; vertical-align: middle; }
+.ui-paymark.is-italic { font-style: italic; }
+.ui-paymark__text { font-size: 12px; }
+.ui-paymark.is-text-md .ui-paymark__text { font-size: 10px; }
+.ui-paymark.is-text-sm .ui-paymark__text { font-size: 7.5px; letter-spacing: -0.03em; }
+.ui-paymark__icon.v-icon { font-size: 15px; color: inherit; }
+.ui-paymark__icon.v-icon:only-child { font-size: 20px; }
+.ui-paymark__discs { display: inline-flex; }
+.ui-paymark__discs i { display: block; width: 17px; height: 17px; border-radius: 50%; }
+.ui-paymark__discs i + i { margin-left: -7px; mix-blend-mode: multiply; }
+.ui-paymark.is-sm { width: 32px; height: 22px; border-radius: 4px; padding: 0 2px; }
+.ui-paymark.is-sm .ui-paymark__text { font-size: 9px; }
+.ui-paymark.is-sm.is-text-md .ui-paymark__text { font-size: 7.5px; }
+.ui-paymark.is-sm.is-text-sm .ui-paymark__text { font-size: 5.5px; }
+.ui-paymark.is-sm .ui-paymark__icon.v-icon { font-size: 11px; }
+.ui-paymark.is-sm .ui-paymark__icon.v-icon:only-child { font-size: 15px; }
+.ui-paymark.is-sm .ui-paymark__discs i { width: 12px; height: 12px; }
+.ui-paymark.is-sm .ui-paymark__discs i + i { margin-left: -5px; }
+/* Une rangee de marques, sous un libelle : les reseaux d'une carte. */
+.ui-paymarks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
