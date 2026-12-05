@@ -1082,6 +1082,8 @@
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 .ui-choice:hover { border-color: var(--adion-border-strong); transform: translateY(-1px); }
+.ui-choice.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.ui-choice.is-disabled:hover { border-color: var(--adion-border); transform: none; }
 .ui-choice.is-selected { border-color: var(--ui-fam, var(--adion-accent-text)); background: var(--ui-fam-soft, var(--adion-accent-soft)); box-shadow: 0 0 0 1px var(--ui-fam, var(--adion-accent-text)); }
 .ui-choice__mark {
   display: grid;

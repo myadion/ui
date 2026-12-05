@@ -5,7 +5,8 @@
  * image), son nom et une ligne d'aide ; la carte choisie se voit (bord,
  * fond, coche). items : [{ value, label, hint, icon, initials, featured }].
  * `featured` met une carte en avant : elle prend le reste de la ligne, sur un
- * fond a elle (2026-10-29).
+ * fond a elle (2026-10-29). `disabled` grise une carte qu'on ne peut pas
+ * choisir : une option pas encore proposee (2026-12-05).
  */
 defineProps({
   modelValue: { type: [String, Number], default: null },
@@ -30,9 +31,10 @@ const initials = (item) => {
       type="button"
       role="radio"
       class="ui-choice"
-      :class="{ 'is-selected': modelValue === item.value, 'is-featured': item.featured }"
+      :class="{ 'is-selected': modelValue === item.value, 'is-featured': item.featured, 'is-disabled': item.disabled }"
       :aria-checked="modelValue === item.value"
-      @click="$emit('update:modelValue', item.value)"
+      :disabled="item.disabled || undefined"
+      @click="!item.disabled && $emit('update:modelValue', item.value)"
     >
       <span class="ui-choice__mark" aria-hidden="true">
         <v-icon v-if="item.icon" :icon="item.icon" size="20" />
