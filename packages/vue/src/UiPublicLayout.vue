@@ -19,8 +19,12 @@ import { otherTheme, readTheme, rememberTheme } from './theme.js'
  *             un recapitulatif) a gauche, le creneau par defaut (le formulaire)
  *             a droite ; sur telephone l'un sous l'autre, `aside` d'abord ;
  *   sans aside   une colonne centree (un merci, un lien expire) ;
- *   brandLogo le logo de l'entreprise qui encaisse (2026-12-05) : il PREND LA PLACE du logo Adion Pay
- *             dans la barre - une seule marque en tete, jamais deux logos empiles ; `brandAlt` dit son nom ;
+ *   brandLogo le logo de l'entreprise qui encaisse (Kevin, 2026-12-05) : la page prend alors la forme
+ *             d'une page de paiement a la marque du marchand, en deux moities de pleine hauteur -
+ *             a gauche un panneau a sa couleur (son logo, `title` : ce qu'on paie, `amount` : le
+ *             montant en grand, `lead`, et le pied tout en bas), a droite le formulaire seul. Ni
+ *             logo Adion Pay, ni creneau `aside`. Sur telephone, le panneau passe au-dessus.
+ *             `brandAlt` dit le nom de l'entreprise aux lecteurs d'ecran ;
  *   foot      une ligne discrete en bas ;
  *   embed     le meme formulaire dans l'iframe d'un marchand : seulement le corps.
  */
@@ -34,6 +38,8 @@ const props = defineProps({
   /** Le logo de l'entreprise qui encaisse : il remplace le logo Adion Pay dans la barre ; vide, le logo Adion Pay. */
   brandLogo: { type: String, default: '' },
   brandAlt: { type: String, default: '' },
+  /** Le montant, pret a afficher, en grand dans le panneau de marque. */
+  amount: { type: String, default: '' },
   /** Dans l'iframe d'un marchand : ni barre, ni titre, ni carte, un fond transparent et le theme que le marchand a choisi. */
   embed: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
@@ -63,10 +69,28 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="ui-public" :class="{ 'is-embed': embed }">
+  <div v-if="brandLogo && !embed && !loading && !error" class="ui-public is-branded">
+    <section class="ui-public__panel">
+      <div class="ui-public__panel-in">
+        <img class="ui-public__merchant" :src="brandLogo" :alt="brandAlt">
+        <div class="ui-public__summary">
+          <h1 v-if="title" class="ui-public__summary-label">{{ title }}</h1>
+          <strong v-if="amount" class="ui-public__amount">{{ amount }}</strong>
+          <p v-if="lead" class="ui-public__summary-text">{{ lead }}</p>
+        </div>
+        <footer v-if="$slots.foot" class="ui-public__foot"><span><slot name="foot" /></span></footer>
+      </div>
+    </section>
+    <main class="ui-public__side">
+      <UiButton class="ui-public__toggle" kind="quiet" icon-only :icon="isLight ? 'mdi-weather-night' : 'mdi-white-balance-sunny'" :title="isLight ? 'Passer en mode sombre' : 'Passer en mode clair'" @click="toggle" />
+      <div class="ui-public__side-in">
+        <div class="ui-public__content"><slot /></div>
+      </div>
+    </main>
+  </div>
+  <div v-else class="ui-public" :class="{ 'is-embed': embed }">
     <header v-if="!embed" class="ui-public__bar">
-      <img v-if="brandLogo" class="ui-public__logo is-brand" :src="brandLogo" :alt="brandAlt">
-      <img v-else class="ui-public__logo" :src="isLight ? logoLight : logoDark" :alt="logoAlt">
+      <img class="ui-public__logo" :src="isLight ? logoLight : logoDark" :alt="logoAlt">
       <UiButton kind="quiet" icon-only :icon="isLight ? 'mdi-weather-night' : 'mdi-white-balance-sunny'" :title="isLight ? 'Passer en mode sombre' : 'Passer en mode clair'" @click="toggle" />
     </header>
     <main class="ui-public__main">
