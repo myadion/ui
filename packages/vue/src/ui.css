@@ -625,7 +625,8 @@
 .ui-control.v-select .v-field__input > input { top: 0; bottom: 0; height: 100%; }
 .v-btn.ui-btn.v-btn--icon { width: var(--adion-control-h); }
 /* L'accent est reserve a l'action principale d'une page. */
-.v-btn.ui-btn--primary { background: var(--adion-primary) !important; color: var(--adion-on-primary) !important; font-weight: 600; }
+/* Le bouton principal prend la couleur de son contexte : la classe de thème que Vuetify pose sur le bouton redéfinit les jetons, « inherit » les reprend des ancêtres (la marque d’un marchand sur sa page de paiement, 2026-12-05). */
+.v-btn.ui-btn--primary { --adion-primary: inherit; --adion-on-primary: inherit; background: var(--adion-primary) !important; color: var(--adion-on-primary) !important; font-weight: 600; }
 .v-btn.ui-btn--primary:hover { filter: brightness(1.08); }
 /* Un bouton desactive se voit desactive : il garde sa forme, perd sa force. */
 .v-btn.ui-btn.v-btn--disabled { opacity: 0.42 !important; filter: saturate(0.4); cursor: not-allowed; }
