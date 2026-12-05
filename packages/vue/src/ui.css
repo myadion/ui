@@ -1487,6 +1487,17 @@
 .ui-color__hex { flex: 1; min-width: 0; height: var(--adion-control-h); padding: 0 var(--adion-space-2); border: 1px solid var(--adion-border-strong); border-radius: var(--adion-radius-control); background: var(--adion-field-bg); font-family: var(--adion-font-mono); font-size: var(--adion-text-sm); color: var(--adion-text-1); }
 .ui-color__hex:focus { outline: 2px solid var(--adion-focus); outline-offset: -1px; }
 
+/* L'apercu d'une marque : une maquette de page de paiement, aux couleurs du marchand (2026-12-05). */
+.ui-brandpreview { display: grid; overflow: hidden; max-width: 420px; border: 1px solid var(--adion-border); border-radius: var(--adion-radius-card); background: var(--adion-bg-0); color: var(--adion-text-1); }
+.ui-brandpreview__head { display: flex; align-items: center; min-height: 64px; padding: var(--adion-space-3) var(--adion-space-4); background: var(--adion-accent-soft); color: var(--ui-brandpreview-fg, var(--adion-text-1)); }
+.ui-brandpreview__logo { display: block; width: auto; height: auto; max-width: 160px; max-height: 40px; object-fit: contain; }
+.ui-brandpreview__name { font-size: var(--adion-text-lg); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ui-brandpreview__body { display: grid; gap: var(--adion-space-2); padding: var(--adion-space-4); }
+.ui-brandpreview__line { display: block; width: 40%; height: 8px; border-radius: 4px; background: var(--adion-border); }
+.ui-brandpreview__line.is-wide { width: 65%; }
+.ui-brandpreview__field { display: block; height: 36px; border: 1px solid var(--adion-border-strong); border-radius: 6px; background: var(--adion-field-bg); }
+.ui-brandpreview__button { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: var(--adion-space-1); border-radius: 6px; background: var(--adion-primary); color: var(--adion-on-primary); font-size: var(--adion-text-sm); font-weight: 600; }
+
 /* La vignette d'un courriel, et la galerie des modeles. */
 .ui-mail-thumb { position: relative; overflow: hidden; border-radius: var(--adion-radius-control); background: var(--adion-bg-2); }
 .ui-mail-thumb__frame { position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; pointer-events: none; }
@@ -1611,6 +1622,7 @@
 .ui-public__logo { display: block; height: 28px; width: auto; }
 .ui-public__main { display: grid; gap: var(--adion-space-5); flex: 1; align-content: start; padding-top: var(--adion-space-4); padding-bottom: var(--adion-space-4); }
 .ui-public__head { display: grid; gap: var(--adion-space-2); }
+.ui-public__brand { display: block; width: auto; height: auto; max-width: 200px; max-height: 56px; object-fit: contain; object-position: left center; margin-bottom: var(--adion-space-1); }
 .ui-public__eyebrow { font-size: var(--adion-text-xs); letter-spacing: 1.6px; text-transform: uppercase; color: var(--adion-accent-text); }
 .ui-public__title { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .ui-public__lead { margin: 0; max-width: 60ch; font-size: var(--adion-text-base); line-height: 1.5; color: var(--adion-text-2); }
