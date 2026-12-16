@@ -88,7 +88,7 @@ const props = defineProps({
   /** La cle de la ligne ouverte a cote (UiListDetail) : surlignee. */
   current: { type: [String, Number], default: null },
 })
-const emit = defineEmits(['query', 'retry', 'row-click', 'search', 'quick', 'update:selected'])
+const emit = defineEmits(['query', 'retry', 'row-click', 'search', 'quick', 'sort', 'update:selected'])
 const call = (v, row) => (typeof v === 'function' ? v(row) : v)
 // Une valeur vide se dit « — », jamais par une case blanche.
 const shown_ = (v) => (v === null || v === undefined || v === '' ? '—' : v)
@@ -139,7 +139,7 @@ const prepared = computed(() => {
   return sortRows(filterRows(found, active.value, props.filters), sort.value, props.columns)
 })
 const view = computed(() => (props.server
-  ? { rows: props.rows, page: page.value, pages: props.pages }
+  ? { rows: sort.value.key ? sortRows(props.rows, sort.value, props.columns) : props.rows, page: page.value, pages: props.pages }
   : paginate(prepared.value, page.value, props.pageSize)))
 
 function emitQuery() {
@@ -153,8 +153,53 @@ watch(() => props.rows, () => { if (!props.server && page.value > view.value.pag
 const sortable = (column) => column.sortable !== false && Boolean(column.label)
 
 function toggleSort(column) {
-  if (!sortable(column) || props.server) return
+  if (!sortable(column)) return
   sort.value = nextSort(sort.value, column.key)
+  // L'API pagine : le tableau range la page affichee, et previent la page qui peut demander le tri a l'API.
+  if (props.server) emit('sort', { ...sort.value })
+}
+
+/*
+ * LA LARGEUR DES COLONNES (Kevin, 2026-12-16) : on tire le bord droit d'un
+ * titre pour elargir ou serrer sa colonne ; un double-clic rend la largeur au
+ * contenu. Avec `prefKey`, les largeurs se retrouvent a la visite suivante.
+ */
+const WIDTHS_KEY = props.prefKey ? `adion:table-widths:${props.prefKey}` : ''
+const widths = ref({})
+onMounted(() => {
+  if (!WIDTHS_KEY) return
+  try { widths.value = JSON.parse(window.localStorage.getItem(WIDTHS_KEY) || '{}') || {} } catch { widths.value = {} }
+})
+function keepWidths() {
+  if (!WIDTHS_KEY) return
+  try { window.localStorage.setItem(WIDTHS_KEY, JSON.stringify(widths.value)) } catch { /* sans stockage, la largeur vaut pour la visite */ }
+}
+const widthStyle = (column) => {
+  const width = widths.value[column.key]
+  return width ? { width: `${width}px`, minWidth: `${width}px`, maxWidth: `${width}px` } : undefined
+}
+function startResize(event, column) {
+  const th = event.currentTarget.closest('th')
+  if (!th) return
+  event.preventDefault()
+  const startX = event.clientX
+  const startWidth = th.getBoundingClientRect().width
+  const move = (e) => { widths.value = { ...widths.value, [column.key]: Math.max(56, Math.round(startWidth + e.clientX - startX)) } }
+  const stop = () => {
+    window.removeEventListener('pointermove', move)
+    window.removeEventListener('pointerup', stop)
+    document.body.classList.remove('ui-is-resizing')
+    keepWidths()
+  }
+  document.body.classList.add('ui-is-resizing')
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', stop)
+}
+function resetWidth(column) {
+  const next = { ...widths.value }
+  delete next[column.key]
+  widths.value = next
+  keepWidths()
 }
 
 function onRow(event, row, index) {
@@ -324,12 +369,13 @@ defineExpose({ clear })
                 @change="setSelected(toggleAll(checked, visibleKeys))"
               >
             </th>
-            <th v-for="column in shown" :key="column.key" :class="alignClass(column)" :aria-sort="sort.key === column.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined">
-              <button v-if="sortable(column) && !server" type="button" class="ui-table__th-sort" :class="{ 'is-sorted': sort.key === column.key }" @click="toggleSort(column)">
+            <th v-for="column in shown" :key="column.key" :class="[alignClass(column), { 'is-sized': widths[column.key] }]" :style="widthStyle(column)" :aria-sort="sort.key === column.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined">
+              <button v-if="sortable(column)" type="button" class="ui-table__th-sort" :class="{ 'is-sorted': sort.key === column.key }" @click="toggleSort(column)">
                 {{ column.label }}
                 <v-icon :icon="sort.key !== column.key ? 'mdi-swap-vertical' : sort.dir === 'asc' ? 'mdi-arrow-up' : 'mdi-arrow-down'" size="12" />
               </button>
               <template v-else>{{ column.label }}</template>
+              <span v-if="column.label" class="ui-table__resize" role="separator" aria-orientation="vertical" :title="`Largeur de la colonne ${column.label} : tirer, double-clic pour la rendre au contenu`" @pointerdown="startResize($event, column)" @dblclick="resetWidth(column)" @click.stop />
             </th>
             <th v-if="rowTo || quick || $slots['row-actions']" class="right" />
           </tr>

@@ -4480,3 +4480,13 @@ a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
  */
 :is(.ui-shell.is-tool, .ui-tool) .ui-tabs__icon,
 :is(.ui-shell.is-tool, .ui-tool) .ui-subtabs .v-icon { display: none; }
+
+/* La poignee de largeur d'une colonne (UiTable, 2026-12-16) : sur le bord droit du titre. */
+.grid-table th { position: relative; }
+.ui-table__resize { position: absolute; top: 0; right: -3px; bottom: 0; width: 7px; cursor: col-resize; touch-action: none; z-index: 1; }
+.ui-table__resize::after { content: ''; position: absolute; top: 25%; bottom: 25%; left: 3px; width: 1px; background: var(--adion-border); }
+.ui-table__resize:hover::after, .ui-is-resizing .ui-table__resize::after { top: 0; bottom: 0; width: 2px; left: 2px; background: var(--adion-accent-text); }
+.ui-is-resizing, .ui-is-resizing * { cursor: col-resize !important; user-select: none !important; }
+/* Une colonne reglee a la main coupe ce qui depasse, sur l'en-tete comme sur ses cellules. */
+.grid-table th.is-sized { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) { .ui-table__resize { display: none; } }
