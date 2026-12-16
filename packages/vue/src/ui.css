@@ -4459,3 +4459,24 @@ a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
 :is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__sub { overflow: hidden; text-overflow: ellipsis; }
 /* Les gestes d'une fiche restent a droite, meme passes a la ligne. */
 .ui-record__top > .ui-record__actions { margin-left: auto; justify-content: flex-end; flex-wrap: wrap; }
+
+/*
+ * Suite de la passe du 2026-12-16.
+ * La colonne principale d'un tableau serre : le titre passe sur deux lignes au
+ * plus avant de se couper, et garde une largeur de lecture.
+ */
+:is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__lines { min-width: min(240px, 40vw); white-space: normal; }
+:is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__main { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; }
+.ui-folders .ui-table .grid-table td.is-main .ui-table__lines { min-width: 0; }
+/* La pastille de session dans un volet etroit : l'adresse et le geste, sans « Connecte en tant que ». */
+.ui-props__custom .ui-signed-in { display: flex; }
+.ui-props__custom .ui-signed-in__label { display: none; }
+.ui-props__custom .ui-signed-in__action { margin-left: auto; }
+
+/*
+ * Les onglets en mode outil (2026-12-16) : une seule regle, pas d'icone. Neuf
+ * fiches sur cinquante en passaient ; le libelle et le compteur suffisent, et
+ * toutes les fiches se lisent pareil.
+ */
+:is(.ui-shell.is-tool, .ui-tool) .ui-tabs__icon,
+:is(.ui-shell.is-tool, .ui-tool) .ui-subtabs .v-icon { display: none; }
