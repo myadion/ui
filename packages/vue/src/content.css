@@ -112,6 +112,14 @@ html[data-theme='light'],
   box-shadow: var(--adion-lift);
   gap: 14px;
 }
+/*
+ * La premiere section sous l'en-tete perdait sa marge haute (regle des pages
+ * sans cartes, dans ui.css) : son titre sortait du cadre. Une carte garde ses
+ * quatre marges, ou qu'elle soit.
+ */
+.ui-page > .ui-header + .ui-section.is-first,
+.ui-page > .ui-header + .ui-listgrid > .ui-section.is-first:first-child,
+.ui-page .ui-detail__content > .ui-section:first-child { padding-top: 18px; }
 /* Une section dans une section, une fenetre ou une carte : sans second cadre. */
 .ui-page .ui-section .ui-section,
 .ui-page .ui-card .ui-section,
