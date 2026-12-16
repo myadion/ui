@@ -4492,3 +4492,5 @@ a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
 /* Une colonne reglee a la main coupe ce qui depasse, sur l'en-tete comme sur ses cellules. */
 .grid-table th.is-sized { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 720px) { .ui-table__resize { display: none; } }
+/* La poignee de la derniere colonne reste dans le tableau : sinon elle le fait defiler de trois pixels. */
+.grid-table th:last-child > .ui-table__resize { right: 0; }
