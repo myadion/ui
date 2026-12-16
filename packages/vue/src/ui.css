@@ -4443,3 +4443,19 @@ a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
 /* Un tableau sous un dossier de l'arbre, dans un panneau etroit (2026-12-16) : il tient dans la largeur, le titre passe a la ligne. */
 .ui-folders .ui-table .grid-table { table-layout: fixed; }
 .ui-folders .ui-table .grid-table td.is-main { white-space: normal; overflow-wrap: anywhere; }
+
+/*
+ * Passe du 2026-12-16 (mode outil).
+ * Les tuiles cliquables : elles se partagent la largeur, et la fleche a sa
+ * place a droite au lieu de passer sur le libelle.
+ */
+:is(.ui-shell.is-tool, .ui-tool) .ui-stats:has(> .ui-statlink) { gap: 10px; padding: 0; border: 0; background: none; }
+:is(.ui-shell.is-tool, .ui-tool) .ui-stats > .ui-statlink { flex: 1 1 190px; padding-right: calc(var(--adion-space-3) + 22px); }
+/* Un filtre a choix dans une barre d'outils garde une largeur lisible. */
+.ui-toolbar .v-select.ui-control { flex: 0 1 190px; min-width: 150px; }
+/* La colonne principale d'un tableau serre : un titre tres long se coupe au lieu de chasser les autres colonnes. */
+:is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__lines { max-width: min(44vw, 620px); }
+:is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__main,
+:is(.ui-shell.is-tool, .ui-tool) .ui-table .grid-table td.is-main .ui-table__sub { overflow: hidden; text-overflow: ellipsis; }
+/* Les gestes d'une fiche restent a droite, meme passes a la ligne. */
+.ui-record__top > .ui-record__actions { margin-left: auto; justify-content: flex-end; flex-wrap: wrap; }
