@@ -4436,3 +4436,6 @@ a.ui-thumbs__link:hover .ui-thumbs__image { border-color: var(--adion-border-str
 
 /* Une entree du menu peut etre un lien de route (Orbit : Ctrl+clic ouvre ailleurs). */
 a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
+
+/* Mode outil, coque a fleur : le cadre des pages tient toute la hauteur, la coque ne rajoute aucune marge (sinon la page entiere defile en plus du volet). */
+:is(.ui-shell.is-tool, .ui-tool) .ui-shell__content.is-flush { padding: 0; }
