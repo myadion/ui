@@ -3737,21 +3737,21 @@ button.ui-feed__line:hover { background: var(--adion-row-hover); }
 @media (max-width: 600px) { .ui-thread__at { margin-left: 0; width: 100%; } }
 
 /* UiTree : un arbre de dossiers qui se deplient, avec le contenu du dossier ouvert (2026-11-18). */
-.ui-tree { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
-.ui-tree--root { border: 1px solid var(--adion-border); border-radius: var(--adion-radius-card); background: var(--adion-surface); padding: var(--adion-space-1); }
-.ui-tree__node { min-width: 0; }
-.ui-tree__row { display: flex; align-items: center; gap: var(--adion-space-2); min-width: 0; border-radius: var(--adion-radius-control); }
-.ui-tree__row:hover { background: var(--adion-row-hover); }
-.ui-tree__toggle { flex: 1; min-width: 0; min-height: 32px; display: flex; align-items: center; gap: var(--adion-space-2); padding: 0 var(--adion-space-2); border: 0; border-radius: var(--adion-radius-control); background: none; font: inherit; font-size: var(--adion-text-sm); color: var(--adion-text-1); text-align: left; cursor: pointer; }
-.ui-tree__toggle:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: -2px; }
-.ui-tree__icon { color: var(--adion-accent-text); }
-.ui-tree__label { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.ui-tree__sub { flex: none; font-size: var(--adion-text-xs); color: var(--adion-text-2); }
-.ui-tree__actions { flex: none; display: inline-flex; align-items: center; gap: var(--adion-space-1); padding-right: var(--adion-space-1); }
-.ui-tree__children { display: grid; gap: var(--adion-space-2); min-width: 0; margin-left: var(--adion-space-3); padding: 2px 0 var(--adion-space-2) var(--adion-space-3); border-left: 1px solid var(--adion-border); }
+.ui-folders { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
+.ui-folders--root { border: 1px solid var(--adion-border); border-radius: var(--adion-radius-card); background: var(--adion-surface); padding: var(--adion-space-1); }
+.ui-folders__node { min-width: 0; }
+.ui-folders__row { display: flex; align-items: center; gap: var(--adion-space-2); min-width: 0; border-radius: var(--adion-radius-control); }
+.ui-folders__row:hover { background: var(--adion-row-hover); }
+.ui-folders__toggle { flex: 1; min-width: 0; min-height: 32px; display: flex; align-items: center; gap: var(--adion-space-2); padding: 0 var(--adion-space-2); border: 0; border-radius: var(--adion-radius-control); background: none; font: inherit; font-size: var(--adion-text-sm); color: var(--adion-text-1); text-align: left; cursor: pointer; }
+.ui-folders__toggle:focus-visible { outline: 2px solid var(--adion-focus); outline-offset: -2px; }
+.ui-folders__icon { color: var(--adion-accent-text); }
+.ui-folders__label { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ui-folders__sub { flex: none; font-size: var(--adion-text-xs); color: var(--adion-text-2); }
+.ui-folders__actions { flex: none; display: inline-flex; align-items: center; gap: var(--adion-space-1); padding-right: var(--adion-space-1); }
+.ui-folders__children { display: grid; gap: var(--adion-space-2); min-width: 0; margin-left: var(--adion-space-3); padding: 2px 0 var(--adion-space-2) var(--adion-space-3); border-left: 1px solid var(--adion-border); }
 @media (max-width: 600px) {
-  .ui-tree__children { margin-left: var(--adion-space-1); padding-left: var(--adion-space-2); }
-  .ui-tree__toggle { flex-wrap: wrap; padding-top: var(--adion-space-1); padding-bottom: var(--adion-space-1); }
+  .ui-folders__children { margin-left: var(--adion-space-1); padding-left: var(--adion-space-2); }
+  .ui-folders__toggle { flex-wrap: wrap; padding-top: var(--adion-space-1); padding-bottom: var(--adion-space-1); }
 }
 
 /* UiFileViewer : la visionneuse d'un fichier deja charge - PDF, image, video, son, texte (2026-11-18). */
@@ -4439,3 +4439,7 @@ a.ui-sidebar__entry, a.ui-sidebar__productname { text-decoration: none; }
 
 /* Mode outil, coque a fleur : le cadre des pages tient toute la hauteur, la coque ne rajoute aucune marge (sinon la page entiere defile en plus du volet). */
 :is(.ui-shell.is-tool, .ui-tool) .ui-shell__content.is-flush { padding: 0; }
+
+/* Un tableau sous un dossier de l'arbre, dans un panneau etroit (2026-12-16) : il tient dans la largeur, le titre passe a la ligne. */
+.ui-folders .ui-table .grid-table { table-layout: fixed; }
+.ui-folders .ui-table .grid-table td.is-main { white-space: normal; overflow-wrap: anywhere; }

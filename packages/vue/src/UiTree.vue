@@ -28,18 +28,18 @@ function toggle(node) {
 </script>
 
 <template>
-  <ul class="ui-tree" :class="{ 'ui-tree--root': level === 1 }" :role="level === 1 ? 'tree' : 'group'" :aria-label="level === 1 ? label || undefined : undefined">
-    <li v-for="node in nodes" :key="node.key" class="ui-tree__node" role="treeitem" :aria-expanded="isOpen(node)">
-      <div class="ui-tree__row">
-        <button type="button" class="ui-tree__toggle" @click="toggle(node)">
+  <ul class="ui-folders" :class="{ 'ui-folders--root': level === 1 }" :role="level === 1 ? 'tree' : 'group'" :aria-label="level === 1 ? label || undefined : undefined">
+    <li v-for="node in nodes" :key="node.key" class="ui-folders__node" role="treeitem" :aria-expanded="isOpen(node)">
+      <div class="ui-folders__row">
+        <button type="button" class="ui-folders__toggle" @click="toggle(node)">
           <v-icon :icon="isOpen(node) ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="16" aria-hidden="true" />
-          <v-icon :icon="node.icon || (isOpen(node) ? 'mdi-folder-open-outline' : 'mdi-folder-outline')" size="18" class="ui-tree__icon" aria-hidden="true" />
-          <span class="ui-tree__label">{{ node.label }}</span>
-          <small v-if="node.sub" class="ui-tree__sub">{{ node.sub }}</small>
+          <v-icon :icon="node.icon || (isOpen(node) ? 'mdi-folder-open-outline' : 'mdi-folder-outline')" size="18" class="ui-folders__icon" aria-hidden="true" />
+          <span class="ui-folders__label">{{ node.label }}</span>
+          <small v-if="node.sub" class="ui-folders__sub">{{ node.sub }}</small>
         </button>
-        <span v-if="$slots.actions" class="ui-tree__actions"><slot name="actions" :node="node" :level="level" :open="isOpen(node)" /></span>
+        <span v-if="$slots.actions" class="ui-folders__actions"><slot name="actions" :node="node" :level="level" :open="isOpen(node)" /></span>
       </div>
-      <div v-if="isOpen(node)" class="ui-tree__children">
+      <div v-if="isOpen(node)" class="ui-folders__children">
         <UiTree v-if="node.children && node.children.length" :nodes="node.children" :opened="opened" :level="level + 1" @update:opened="(keys) => emit('update:opened', keys)">
           <template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
         </UiTree>

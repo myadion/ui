@@ -506,3 +506,23 @@ html[data-theme='light'] .ui-segmented, .v-theme--adionLight .ui-segmented { bor
 .ui-topo__cell.is-line-none::after { display: none; }
 .ui-topo__port { position: absolute; top: 34px; left: 50%; z-index: 1; width: 16px; height: 16px; transform: translate(-50%, -50%); border: 2px solid var(--adion-surface-solid); border-radius: 50%; background: var(--rail); box-shadow: 0 0 0 1px var(--rail); }
 .ui-topo__ips { position: relative; z-index: 1; display: grid; gap: 1px; padding: 1px 5px; border-radius: 4px; background: var(--adion-surface-solid); font-family: var(--adion-font-mono); font-size: 11.5px; line-height: 1.35; color: var(--adion-text-2); text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+
+/*
+ * Un tableau dans une section (2026-12-16) : pas de cadre dans le cadre, et pas
+ * de hauteur bornee, donc pas de seconde barre de defilement. La page defile.
+ */
+.ui-page .ui-section .ui-table { border: 0; border-radius: 0; }
+.ui-page .ui-section .ui-table .table-wrap { max-height: none; overflow-y: visible; }
+
+/*
+ * L'en-tete avec icone (2026-12-16) : sans fil d'Ariane, le titre montait au
+ * rang 1 et laissait l'icone et les gestes seuls en dessous. Chaque rang est
+ * maintenant nomme : fil, titre, phrase, pastilles.
+ */
+.ui-header.has-mark > .ui-header__line { grid-row: 2; }
+.ui-header.has-mark > .ui-header__lead { grid-row: 3; }
+.ui-header.has-mark > .ui-header__meta { grid-row: 4; }
+.ui-header.has-mark > .ui-header__mark { align-self: center; }
+@media (max-width: 640px) {
+  .ui-header.has-mark > .ui-header__actions { grid-row: 5; }
+}
