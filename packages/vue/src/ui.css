@@ -564,7 +564,9 @@
 @media (min-width: 720px) { .ui-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ui-form__grid > .is-wide { grid-column: 1 / -1; }
 .ui-form__inline { display: flex; align-items: flex-end; gap: var(--adion-space-3); flex-wrap: wrap; }
-.ui-form__inline > .ui-field { flex: 0 1 240px; min-width: 160px; }
+.ui-form__inline > .ui-field { flex: 0 1 200px; min-width: 150px; }
+/* Un formulaire en ligne est une barre de filtres : il prend la largeur de la page, pas celle d'un formulaire a remplir. */
+.ui-form:has(> .ui-form__inline) { max-width: none; }
 .ui-form__text { align-self: center; font-size: var(--adion-text-sm); color: var(--adion-text-2); }
 .ui-form__actions { display: flex; align-items: center; gap: var(--adion-space-2); flex-wrap: wrap; }
 
